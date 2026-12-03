@@ -9,8 +9,8 @@
 // #include <mm/physical.h>
 // #include <mm/virtual.h>
 // #include <mm/heap.h>
-// #include <drivers/serial.h>
-// #include <drivers/framebuffer.h>
+#include <drivers/serial.h>
+#include <drivers/framebuffer.h>
 // #include <fs/vfs.h>
 // #include <sched/sched.h>
 // #include <syscall/syscall.h>
@@ -100,21 +100,22 @@ void kmain(void) {
 
     // debug output
     // setup com1 serial port
-    // serial_init();
-    // serial_puts("[kernel] kernel boot started\n");
+    serial_init();
+    serial_puts("[kernel] kernel boot started\n");
     // need \n for serial_puts so it actually prints
 
 
 
-    // sanity check
-    // drawling a white line for framebuffer test
-    if (framebuffer_request.response != NULL && framebuffer_request.response->framebuffer_count >= 1) {
-        struct limine_framebuffer *fb = framebuffer_request.response->framebuffers[0];
-        volatile uint32_t *fb_ptr = fb->address;
-        for (size_t i = 0; i < 100; i++) { // yay js syntax :)
-            fb_ptr[i * (fb->pitch / 4) + i] = 0xFFFFFFFF; // white pixel
-        }
-    }
+    // was for testing framebuffer back in v0.2
+    // // sanity check
+    // // drawling a white line for framebuffer test
+    // if (framebuffer_request.response != NULL && framebuffer_request.response->framebuffer_count >= 1) {
+    //     struct limine_framebuffer *fb = framebuffer_request.response->framebuffers[0];
+    //     volatile uint32_t *fb_ptr = fb->address;
+    //     for (size_t i = 0; i < 100; i++) { // yay js syntax :)
+    //         fb_ptr[i * (fb->pitch / 4) + i] = 0xFFFFFFFF; // white pixel
+    //     }
+    // }
 
 
 
@@ -122,6 +123,7 @@ void kmain(void) {
     // need to be setup before interrupts
     // gtd_init();
     // idt_init();
+    // serial_puts("[kernel] cpu core tables initialized\n");
 
 
 
@@ -136,6 +138,7 @@ void kmain(void) {
     // vmm_init();
     // kernel heap
     // heap_init();
+    // serial_puts("[kernel] mem management initialised\n");
 
 
 
@@ -143,6 +146,7 @@ void kmain(void) {
     // fb_init(framebuffer_request.response);
     // timer_init(1000); // 1000Hz
     // keyboard_init();
+    // serial_puts("[kernel] drivers initialised\n");
 
 
 
@@ -150,12 +154,14 @@ void kmain(void) {
     // vfs_init();
     // syscall_init();
     // sched_init();
+    // serial_puts("[kernel] fs and userspace initialised\n");
 
 
 
     // hardware interrupts
     // only after timer works
     // asm volatile("sti");
+    // serial_puts("[kernel] hardware interrupts enabled\n");
 
 
 

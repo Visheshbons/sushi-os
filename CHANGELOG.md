@@ -7,9 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0]
+
 ### Added
 
-- nothing yet...
+- Some files...
+    - `kernel/arch/x86_64/io.h`
+    - `kernel/drivers/framebuffer.h` and `.c`
+    - `kernel/drivers/serial.h` and `.c`
+- Serial output and framebuffer control
+- Serial input (theoretically should work)
 
 ### Fixed
 
