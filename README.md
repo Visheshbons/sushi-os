@@ -27,6 +27,9 @@ where this idiot tries to build an os
 │   │           ├── BOOTIA32.EFI
 │   │           └── BOOTX64.EFI
 │   ├── kernel
+│   │   ├── drivers
+│   │   │   ├── framebuffer.c.o
+│   │   │   └── serial.c.o
 │   │   ├── main.c.o
 │   │   └── mm
 │   │       ├── heap.c.o
@@ -40,8 +43,13 @@ where this idiot tries to build an os
 │   │   └── x86_64
 │   │       ├── gdt
 │   │       ├── idt
-│   │       └── interrupts
+│   │       ├── interrupts
+│   │       └── io.h
 │   ├── drivers
+│   │   ├── framebuffer.c
+│   │   ├── framebuffer.h
+│   │   ├── serial.c
+│   │   └── serial.h
 │   ├── fs
 │   ├── include
 │   │   └── limine.h
@@ -76,6 +84,6 @@ where this idiot tries to build an os
 ├── README.md
 └── userspace
 
-25 directories, 40 files
+26 directories, 47 files
 ```
 (git doesn't commit empty dirs so `tree` is helpful)
