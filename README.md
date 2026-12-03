@@ -9,6 +9,7 @@ where this idiot tries to build an os
 - Bootloader - Limine
 
 **`tree` layout:**
+```
 .
 ├── boot
 │   └── limine.conf
