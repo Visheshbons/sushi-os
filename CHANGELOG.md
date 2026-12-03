@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- nothing yet...
+
+### Fixed
+
+- iso now accessable
+
 ## [0.2.0]
 
 ### Added
@@ -28,6 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added idle thread
 
 ### Fixed
+
+- N/A
 
 ## [0.1.0]
 

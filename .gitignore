@@ -1,5 +1,8 @@
 # binary and shit
-build/
+build/iso_root/
+build/kernel/
+sushi-kernel
+# sushi-os.iso
 
 # downloaded ~viruses~ bootloaders
 limine/
