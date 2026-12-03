@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+#### General
+
+- Sample `/kernel/main.c`
+- `/kernel/include/limine.h` (credit: [limine-protocol](https://github.com/Limine-Bootloader/limine-protocol/tree/trunk))
+- `/kernel/include` reference in `Makefile`
+- Added data to `linker.ld`
+- Rebuilt `Makefile`
+- Created `.gitignore`
+- also it boots now
+
+#### Kernel
+
+- Added limine implementation
+- Added sanity check (draws line if the kernel loop is reached, AND if the framebuffer works)
+- Added idle thread
+
+### Fixed
+
 ## [0.1.0]
 
 ### Added

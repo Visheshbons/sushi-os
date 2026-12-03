@@ -1,0 +1,166 @@
+#include <stdint.h>
+#include <stddef.h>
+#include <stdbool.h>
+#include <limine.h> // bootloader, pulls from ./include/limine.h
+
+// todo:
+// #include <arch/x86_64/gdt/gdt.h>
+// #include <arch/x86_64/idt/idt.h>
+// #include <mm/physical.h>
+// #include <mm/virtual.h>
+// #include <mm/heap.h>
+// #include <drivers/serial.h>
+// #include <drivers/framebuffer.h>
+// #include <fs/vfs.h>
+// #include <sched/sched.h>
+// #include <syscall/syscall.h>
+
+
+
+
+
+
+
+
+
+
+// limine
+
+// set base revision (2, for limine)
+__attribute__((used, section(".requests")))
+static volatile LIMINE_BASE_REVISION(2);
+
+// framebuffer for early graphics output
+__attribute__((used, section(".requests")))
+static volatile struct limine_framebuffer_request framebuffer_request = {
+    .id = LIMINE_FRAMEBUFFER_REQUEST,
+    .revision = 0,
+};
+
+// get memory map
+__attribute__((used, section(".requests")))
+static volatile struct limine_memmap_request memmap_request = {
+    .id = LIMINE_MEMMAP_REQUEST,
+    .revision = 0,
+};
+
+// get HHDM (Higher Half Direct Map) offset (for ./mm/virtual.c)
+__attribute__((used, section(".requests")))
+static volatile struct limine_hhdm_request hhdm_request = {
+    .id = LIMINE_HHDM_REQUEST,
+    .revision = 0,
+};
+
+// marker for limine
+__attribute__((used, section(".requests_start_marker")))
+static volatile LIMINE_REQUESTS_START_MARKER;
+
+__attribute__((used, section(".requests_end_marker")))
+static volatile LIMINE_REQUESTS_END_MARKER;
+
+
+
+
+
+
+
+
+
+
+// helper functions
+
+static void hcf(void) {
+    asm volatile("cli");
+    for (;;) {
+        asm volatile("hlt");
+    }
+}
+
+
+
+
+
+
+
+
+
+
+// kernel entry point
+
+void kmain(void) {
+
+
+
+    // check if limine will work
+    if (LIMINE_BASE_REVISION_SUPPORTED == false) {
+        hcf();
+    }
+
+
+
+    // debug output
+    // setup com1 serial port
+    // serial_init();
+    // serial_puts("[kernel] kernel boot started\n");
+    // need \n for serial_puts so it actually prints
+
+
+
+    // sanity check
+    // drawling a white line for framebuffer test
+    if (framebuffer_request.response != NULL && framebuffer_request.response->framebuffer_count >= 1) {
+        struct limine_framebuffer *fb = framebuffer_request.response->framebuffers[0];
+        volatile uint32_t *fb_ptr = fb->address;
+        for (size_t i = 0; i < 100; i++) { // yay js syntax :)
+            fb_ptr[i * (fb->pitch / 4) + i] = 0xFFFFFFFF; // white pixel
+        }
+    }
+
+
+
+    // cpu core tables
+    // need to be setup before interrupts
+    // gtd_init();
+    // idt_init();
+
+
+
+    // mem management
+    // IMPORTANT: future me, DONT YOU FUCKING CHANGE THIS ORDER
+    if (memmap_request.response == NULL || hhdm_request.response == NULL) {
+        hcf(); // cant do mem management without THE FUCKING MEMORTY MAP
+    }
+    // physical
+    // pmm_init();
+    // virtual
+    // vmm_init();
+    // kernel heap
+    // heap_init();
+
+
+
+    // drivers
+    // fb_init(framebuffer_request.response);
+    // timer_init(1000); // 1000Hz
+    // keyboard_init();
+
+
+
+    // fs and userspace
+    // vfs_init();
+    // syscall_init();
+    // sched_init();
+
+
+
+    // hardware interrupts
+    // only after timer works
+    // asm volatile("sti");
+
+
+
+    // idle thread
+    for (;;) {
+        asm volatile("hlt");
+    }
+}
