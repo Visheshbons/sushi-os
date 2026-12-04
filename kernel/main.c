@@ -11,6 +11,7 @@
 #include <mm/heap.h>
 #include <drivers/serial.h>
 #include <drivers/framebuffer.h>
+#include <drivers/keyboard.h>
 // #include <fs/vfs.h>
 // #include <sched/sched.h>
 // #include <syscall/syscall.h>
@@ -198,8 +199,17 @@ void kmain(void) {
     // drivers
     // fb_init(framebuffer_request.response); // at top
     // timer_init(1000); // 1000Hz
-    // keyboard_init();
-    // serial_puts("[kernel] drivers initialised\n");
+    keyboard_init();
+    serial_puts("[kernel] drivers initialised\n");
+    log("Drivers initialised", 'd');
+
+    // // test
+    // for (int i = 0; i < 5; i++) {
+    //     char c = keyboard_getchar();
+    //     if (c != 0) {
+    //         serial_putc(c);
+    //     }
+    // }
 
 
 

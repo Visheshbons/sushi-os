@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0]
+
+### Added
+
+- Keyboard drivers
+
+### Fixed
+
 ## [0.8.0]
 
 ### Added
@@ -124,7 +132,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - N/A
 
-[[unreleased](https://github.com/Visheshbons/sushi-os/compare/v0.8.0...HEAD)] \
+[[unreleased](https://github.com/Visheshbons/sushi-os/compare/v0.9.0...HEAD)] \
+[[0.9.0](https://github.com/Visheshbons/sushi-os/compare/v0.8.0...v0.9.0)] \
 [[0.8.0](https://github.com/Visheshbons/sushi-os/compare/v0.7.0...v0.8.0)] \
 [[0.7.0](https://github.com/Visheshbons/sushi-os/compare/v0.6.0...v0.7.0)] \
 [[0.6.0](https://github.com/Visheshbons/sushi-os/compare/v0.5.0...v0.6.0)] \
