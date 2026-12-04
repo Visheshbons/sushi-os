@@ -164,11 +164,14 @@ void kmain(void) {
     // physical
     pmm_init(memmap_request.response, hhdm_request.response->offset);
     serial_puts("[kernel] pmm initialised\n");
+    log("Physical memory management initialised", 'd');
     // virtual
     vmm_init(hhdm_request.response->offset);
+    log("Virtual memory management initialised", 'd');
     // kernel heap
     heap_init();
     serial_puts("[kernel] mem management initialised\n");
+    log("Heap memory management initialised", 'd');
     // fb_puts("[", 0, 30, COLOR_WHITE, COLOR_BLACK);
     // fb_puts("  OK  ", 10, 30, COLOR_GREEN, COLOR_BLACK);
     // fb_puts("] ", 70, 30, COLOR_WHITE, COLOR_BLACK);
@@ -184,9 +187,11 @@ void kmain(void) {
     serial_puts("[kernel] Allocated test physical page at: ");
     serial_put_hex((uint64_t)test_page);
     serial_puts("\n");
+    log("Allocated test physical page", 'd');
     char *test_str = kmalloc(32);
     __builtin_memcpy(test_str, "[memory] test message from kmalloc\n", 32);
     serial_puts(test_str);
+    log(test_str, 'd');
 
 
 

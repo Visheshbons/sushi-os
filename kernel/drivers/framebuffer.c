@@ -211,20 +211,23 @@ void printfb(const char *str, uint32_t fg_color, uint32_t bg_color) {
 }
 
 void log(const char *str, char type) {
+    // todo: add option in boot config to control logging (show all, only show OK, show none)
     printfb("[", COLOR_WHITE, COLOR_BLACK);
     switch (type) {
         case 'e':
             printfb("ERROR ", COLOR_RED, COLOR_BLACK);
             break;
-        // todo: add colors for more log types
-        // case 'w':
-        //     printfb(" WARN ", COLOR_YELLOW, COLOR_BLACK);
-        //     break;
-        // case 'i':
-        //     printfb(" INFO ", COLOR_CYAN, COLOR_BLACK);
-        //     break;
+        case 'w':
+            printfb(" WARN ", COLOR_YELLOW, COLOR_BLACK);
+            break;
+        case 'i':
+            printfb(" INFO ", COLOR_CYAN, COLOR_BLACK);
+            break;
         case 'o':
             printfb("  OK  ", COLOR_GREEN, COLOR_BLACK);
+            break;
+        case 'd':
+            printfb("DEBUG ", COLOR_GREY, COLOR_BLACK);
             break;
         default:
             printfb("kernel", COLOR_WHITE, COLOR_BLACK);

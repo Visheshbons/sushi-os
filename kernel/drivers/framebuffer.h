@@ -11,6 +11,9 @@
 #define COLOR_RED        0x00FF0000
 #define COLOR_GREEN      0x0000FF00
 #define COLOR_BLUE       0x000000FF
+#define COLOR_CYAN       0x0000FFFF
+#define COLOR_YELLOW     0x00FFFF00
+#define COLOR_GREY       0x00A9A9A9
 #define COLOR_PINK       0x00FA8072
 
 bool fb_init(struct limine_framebuffer_response *response);
