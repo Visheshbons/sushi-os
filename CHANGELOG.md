@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Virtual Memory Manager files:
+    - `kernel/mm/virtual.h` and `.c`
+- Integration into `kernel/main.c`
+
+### Fixed
+
+- `tree` in README
+
 ## [0.5.0]
 
 ### Added
