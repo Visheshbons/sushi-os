@@ -1,6 +1,8 @@
 // interrupt service routines
 
 #include <arch/x86_64/interrupts/isr.h>
+#include <arch/x86_64/interrupts/pic.h>
+#include <drivers/timer.h>
 #include <drivers/serial.h>
 #include <drivers/framebuffer.h>
 
@@ -69,4 +71,20 @@ void exception_handler(struct interrupt_frame *frame) {
     for (;;) {
         asm volatile ("hlt");
     }
+}
+
+void irq_handler(struct interrupt_frame *frame) {
+    uint8_t irq = frame->int_no - 32;
+
+    if (irq == 0) {
+        // timer tick (IRQ0)
+        timer_handler();
+    } else if (irq == 1) {
+        // keyboard press (IRQ1)
+        // char c = keyboard_getchar(); -> handle scan code here!
+        // TODO TODO TODO
+    }
+
+    // send eoi to pic (end of interrupt), (programmable interrupt controller)
+    pic_send_eoi(irq);
 }

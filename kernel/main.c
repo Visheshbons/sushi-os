@@ -6,6 +6,8 @@
 // todo:
 #include <arch/x86_64/gdt/gdt.h>
 #include <arch/x86_64/idt/idt.h>
+#include <arch/x86_64/interrupts/isr.h>
+#include <arch/x86_64/interrupts/pic.h>
 #include <mm/physical.h>
 #include <mm/virtual.h>
 #include <mm/heap.h>
@@ -197,6 +199,14 @@ void kmain(void) {
 
 
 
+
+    // pic
+    pic_remap();
+    serial_puts("[kernel] pic remapped\n");
+    log("Programmable Interrupt Controller remapped", 'd');
+
+
+
     // drivers
     // fb_init(framebuffer_request.response); // at top
     timer_init(1000); // 1000Hz
@@ -225,8 +235,9 @@ void kmain(void) {
 
     // hardware interrupts
     // only after timer works
-    // asm volatile("sti");
-    // serial_puts("[kernel] hardware interrupts enabled\n");
+    asm volatile("sti");
+    serial_puts("[kernel] hardware interrupts enabled\n");
+    log("Hardware interrupts enabled", 'o');
 
 
 

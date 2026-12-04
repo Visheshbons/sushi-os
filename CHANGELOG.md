@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Remapped 8259 PIC so the master and slave PICs dont interfere with CPU exceptions
+- Added IRQ stubs to match the exception stubs
+
 ## [0.12.0]
 
 ### Added

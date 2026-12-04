@@ -14,6 +14,15 @@ isr_stub_%1:
     jmp isr_common_stub
 %endmacro
 
+; Hardware IRQs
+%macro IRQ 2
+global irq_stub_%1
+irq_stub_%1:
+    push 0                  ; dummy error code
+    push %2                 ; IRQ vector number (32 + line)
+    jmp irq_common_stub
+%endmacro
+
 ; CPU Exceptions 0-31
 ISR_NOERRCODE 0             ; divide by zero
 ISR_NOERRCODE 1             ; debug
@@ -47,6 +56,26 @@ ISR_NOERRCODE 28            ; hypervisor injection exception
 ISR_ERRCODE   29            ; VMM communication exception
 ISR_ERRCODE   30            ; security exception
 ISR_NOERRCODE 31
+
+; Hardware IRQs 0-15 (mapped to 32-47)
+IRQ 0, 32                   ; Timer (IRQ0)
+IRQ 1, 33                   ; Keyboard (IRQ1)
+IRQ 2, 34                   ; Cascade
+IRQ 3, 35                   ; COM2
+IRQ 4, 36                   ; COM1
+IRQ 5, 37                   ; LPT2
+IRQ 6, 38                   ; Floppy
+IRQ 7, 39                   ; LPT1
+IRQ 8, 40                   ; CMOS Real-time clock
+IRQ 9, 41                   ; Free / Peripherals
+IRQ 10, 42                  ; Free
+IRQ 11, 43                  ; Free
+IRQ 12, 44                  ; PS/2 Mouse
+IRQ 13, 45                  ; FPU / Coprocessor
+IRQ 14, 46                  ; Primary ATA Hard Disk
+IRQ 15, 47                  ; Secondary ATA Hard Disk
+
+extern irq_handler
 
 isr_common_stub:
     ; save all general-purpose registers
@@ -89,10 +118,57 @@ isr_common_stub:
     add rsp, 16             ; ~nuke~ clean the pushed int_no and err_code
     iretq
 
+irq_common_stub:
+    push rax
+    push rbx
+    push rcx
+    push rdx
+    push rsi
+    push rdi
+    push rbp
+    push r8
+    push r9
+    push r10
+    push r11
+    push r12
+    push r13
+    push r14
+    push r15
+
+    mov rdi, rsp            ; Pass pointer to struct interrupt_frame
+    call irq_handler
+
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop r11
+    pop r10
+    pop r9
+    pop r8
+    pop rbp
+    pop rdi
+    pop rsi
+    pop rdx
+    pop rcx
+    pop rbx
+    pop rax
+
+    add rsp, 16
+    iretq
+
 global isr_stub_table
 isr_stub_table:
 %assign i 0
 %rep 32
     dq isr_stub_%+i
+%assign i i+1
+%endrep
+
+global irq_stub_table
+irq_stub_table:
+%assign i 0
+%rep 16
+    dq irq_stub_%+i
 %assign i i+1
 %endrep
