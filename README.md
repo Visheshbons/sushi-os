@@ -87,3 +87,7 @@ where this idiot tries to build an os
 26 directories, 47 files
 ```
 (git doesn't commit empty dirs so `tree` is helpful)
+
+## Needed:
+- NASM
+<w.i.p>

@@ -4,8 +4,8 @@
 #include <limine.h> // bootloader, pulls from ./include/limine.h
 
 // todo:
-// #include <arch/x86_64/gdt/gdt.h>
-// #include <arch/x86_64/idt/idt.h>
+#include <arch/x86_64/gdt/gdt.h>
+#include <arch/x86_64/idt/idt.h>
 // #include <mm/physical.h>
 // #include <mm/virtual.h>
 // #include <mm/heap.h>
@@ -121,9 +121,15 @@ void kmain(void) {
 
     // cpu core tables
     // need to be setup before interrupts
-    // gtd_init();
-    // idt_init();
-    // serial_puts("[kernel] cpu core tables initialized\n");
+    gdt_init();
+    idt_init();
+    serial_puts("[kernel] cpu core tables initialized\n");
+
+    // // test error
+    // volatile int a = 1;
+    // volatile int b = 0;
+    // volatile int c = a / b;
+    // (void)c;
 
 
 

@@ -7,9 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0]
+
 ### Added
 
-- Nothing yet...
+- Exception handler files:
+    - `kernel/arch/x86_64/gdt/gdt.c`, `.h`, and `.asm`
+    - `kernel/arch/x86_64/idt/idt.c` and `.h`
+    - `kernel/arch/x86_64/interrupts/isr.c`, `.h`, and `.asm`
+- Exception handling added to `kernel/main.c`
+
 
 ### Fixed
 
