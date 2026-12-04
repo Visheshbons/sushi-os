@@ -7,8 +7,8 @@
 #include <arch/x86_64/gdt/gdt.h>
 #include <arch/x86_64/idt/idt.h>
 #include <mm/physical.h>
-// #include <mm/virtual.h>
-// #include <mm/heap.h>
+#include <mm/virtual.h>
+#include <mm/heap.h>
 #include <drivers/serial.h>
 #include <drivers/framebuffer.h>
 // #include <fs/vfs.h>
@@ -142,16 +142,19 @@ void kmain(void) {
     pmm_init(memmap_request.response, hhdm_request.response->offset);
     serial_puts("[kernel] pmm initialised\n");
     // virtual
-    // vmm_init();
+    vmm_init(hhdm_request.response->offset);
     // kernel heap
-    // heap_init();
-    // serial_puts("[kernel] mem management initialised\n");
+    heap_init();
+    serial_puts("[kernel] mem management initialised\n");
 
     // test this shit rq
     void *test_page = pmm_alloc_page();
-    serial_puts("[kernel] Allocated test physical page at: ");
+    serial_puts("[kernel] Allocated test physical page at: \n");
     serial_put_hex((uint64_t)test_page);
     serial_puts("\n");
+    char *test_str = kmalloc(32);
+    __builtin_memcpy(test_str, "test message from kmalloc\n", 32);
+    serial_puts(test_str);
 
 
 
