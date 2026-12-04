@@ -6,7 +6,7 @@
 // todo:
 #include <arch/x86_64/gdt/gdt.h>
 #include <arch/x86_64/idt/idt.h>
-// #include <mm/physical.h>
+#include <mm/physical.h>
 // #include <mm/virtual.h>
 // #include <mm/heap.h>
 #include <drivers/serial.h>
@@ -139,12 +139,19 @@ void kmain(void) {
         hcf(); // cant do mem management without THE FUCKING MEMORTY MAP
     }
     // physical
-    // pmm_init();
+    pmm_init(memmap_request.response, hhdm_request.response->offset);
+    serial_puts("[kernel] pmm initialised\n");
     // virtual
     // vmm_init();
     // kernel heap
     // heap_init();
     // serial_puts("[kernel] mem management initialised\n");
+
+    // test this shit rq
+    void *test_page = pmm_alloc_page();
+    serial_puts("[kernel] Allocated test physical page at: ");
+    serial_put_hex((uint64_t)test_page);
+    serial_puts("\n");
 
 
 

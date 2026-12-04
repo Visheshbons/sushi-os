@@ -89,5 +89,8 @@ where this idiot tries to build an os
 (git doesn't commit empty dirs so `tree` is helpful)
 
 ## Needed:
-- NASM
-<w.i.p>
+- `nasm` for assembling assembly
+- `gcc` and `ld` for compiling C
+- `xorriso` for packing the iso
+- `git` for fetching limine on the first build
+- `qemu-system-x86_64` as a VM (called by `make run`)
