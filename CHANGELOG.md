@@ -5,17 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## Unreleased
+
+## [0.6.0]
 
 ### Added
 
 - Virtual Memory Manager files:
     - `kernel/mm/virtual.h` and `.c`
+- Heap Manager files:
+    - `kernel/mm/heap.h` and `.c`
 - Integration into `kernel/main.c`
 
 ### Fixed
 
 - `tree` in README
+- Bug where the heap start was trying to be written to non-existant pages of memory, triggering a kernel panic with exception `0x000000000000000E`.
 
 ## [0.5.0]
 

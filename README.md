@@ -27,6 +27,16 @@ where this idiot tries to build an os
 │   │           ├── BOOTIA32.EFI
 │   │           └── BOOTX64.EFI
 │   ├── kernel
+│   │   ├── arch
+│   │   │   └── x86_64
+│   │   │       ├── gdt
+│   │   │       │   ├── gdt.asm.o
+│   │   │       │   └── gdt.c.o
+│   │   │       ├── idt
+│   │   │       │   └── idt.c.o
+│   │   │       └── interrupts
+│   │   │           ├── isr.asm.o
+│   │   │           └── isr.c.o
 │   │   ├── drivers
 │   │   │   ├── framebuffer.c.o
 │   │   │   └── serial.c.o
@@ -42,8 +52,16 @@ where this idiot tries to build an os
 │   ├── arch
 │   │   └── x86_64
 │   │       ├── gdt
+│   │       │   ├── gdt.asm
+│   │       │   ├── gdt.c
+│   │       │   └── gdt.h
 │   │       ├── idt
+│   │       │   ├── idt.c
+│   │       │   └── idt.h
 │   │       ├── interrupts
+│   │       │   ├── isr.asm
+│   │       │   ├── isr.c
+│   │       │   └── isr.h
 │   │       └── io.h
 │   ├── drivers
 │   │   ├── framebuffer.c
@@ -56,8 +74,11 @@ where this idiot tries to build an os
 │   ├── main.c
 │   ├── mm
 │   │   ├── heap.c
+│   │   ├── heap.h
 │   │   ├── physical.c
-│   │   └── virtual.c
+│   │   ├── physical.h
+│   │   ├── virtual.c
+│   │   └── virtual.h
 │   ├── sched
 │   └── syscall
 ├── libc
@@ -84,7 +105,7 @@ where this idiot tries to build an os
 ├── README.md
 └── userspace
 
-26 directories, 47 files
+31 directories, 63 files
 ```
 (git doesn't commit empty dirs so `tree` is helpful)
 
