@@ -7,21 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0]
+
+### Added
+
+- VFS
+
 ## [0.10.0]
 
 ### Added
 
 - Clock
 
-### Fixed
-
 ## [0.9.0]
 
 ### Added
 
 - Keyboard drivers
-
-### Fixed
 
 ## [0.8.0]
 
@@ -31,16 +33,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lot more logging
 - Lots of commented-out code mess in `main.c` (all do the same thing, just diff layers of abstraction)
 
-### Fixed
-
 ## [0.7.0]
 
 ### Added
 
 - Framebuffer support for printint text to the screen
 - Logs in the framebuffer (screen)
-
-### Fixed
 
 ## [0.6.0]
 
@@ -64,8 +62,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bitmap Physical Memory Manager files:
     - `kernel/mm/physical.h` and `.c`
 - Integration of PMM into `kernel/main.c`
-
-### Fixed
 
 ## [0.4.0]
 
@@ -117,10 +113,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added sanity check (draws line if the kernel loop is reached, AND if the framebuffer works)
 - Added idle thread
 
-### Fixed
-
-- N/A
-
 ## [0.1.0]
 
 ### Added
@@ -136,11 +128,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - The `Makefile`
 - This [github repo](https://github.com/Visheshbons/sushi-os)
 
-### Fixed
+<hr>
 
-- N/A
-
-[[unreleased](https://github.com/Visheshbons/sushi-os/compare/v0.10.0...HEAD)] \
+[[unreleased](https://github.com/Visheshbons/sushi-os/compare/v0.11.0...HEAD)] \
+[[0.11.0](https://github.com/Visheshbons/sushi-os/compare/v0.10.0...v0.11.0)]
 [[0.10.0](https://github.com/Visheshbons/sushi-os/compare/v0.9.0...v0.10.0)]
 [[0.9.0](https://github.com/Visheshbons/sushi-os/compare/v0.8.0...v0.9.0)] \
 [[0.8.0](https://github.com/Visheshbons/sushi-os/compare/v0.7.0...v0.8.0)] \

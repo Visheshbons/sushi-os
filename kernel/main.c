@@ -13,7 +13,7 @@
 #include <drivers/framebuffer.h>
 #include <drivers/keyboard.h>
 #include <drivers/timer.h>
-// #include <fs/vfs.h>
+#include <fs/vfs.h>
 // #include <sched/sched.h>
 // #include <syscall/syscall.h>
 
@@ -215,7 +215,7 @@ void kmain(void) {
 
 
     // fs and userspace
-    // vfs_init();
+    vfs_init();
     // syscall_init();
     // sched_init();
     // serial_puts("[kernel] fs and userspace initialised\n");
