@@ -11,12 +11,16 @@
 #define COLOR_RED        0x00FF0000
 #define COLOR_GREEN      0x0000FF00
 #define COLOR_BLUE       0x000000FF
-#define COLOR_SUSHI_PINK 0x00FA8072
+#define COLOR_PINK       0x00FA8072
 
 bool fb_init(struct limine_framebuffer_response *response);
 void fb_put_pixel(size_t x, size_t y, uint32_t color);
 void fb_fill_rect(size_t x, size_t y, size_t width, size_t height, uint32_t color);
 void fb_clear(uint32_t color);
+
+// text renderer (hopefully will work)
+void fb_putc(char c, size_t x, size_t y, uint32_t fg_color, uint32_t bg_color);
+void fb_puts(const char *str, size_t x, size_t y, uint32_t fg_color, uint32_t bg_color);
 
 size_t fb_get_width(void);
 size_t fb_get_height(void);

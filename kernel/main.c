@@ -116,6 +116,13 @@ void kmain(void) {
     //         fb_ptr[i * (fb->pitch / 4) + i] = 0xFFFFFFFF; // white pixel
     //     }
     // }
+    fb_init(framebuffer_request.response);
+    fb_clear(COLOR_BLACK);
+    fb_puts("[ kernel ] boot process started\n", 0, 0, COLOR_WHITE, COLOR_BLACK);
+    fb_puts("[", 0, 10, COLOR_WHITE, COLOR_BLACK);
+    fb_puts("  OK  ", 10, 10, COLOR_GREEN, COLOR_BLACK);
+    fb_puts("] ", 70, 10, COLOR_WHITE, COLOR_BLACK);
+    fb_puts("Framebuffer and serial port initialised\n", 90, 10, COLOR_WHITE, COLOR_BLACK);
 
 
 
@@ -124,6 +131,10 @@ void kmain(void) {
     gdt_init();
     idt_init();
     serial_puts("[kernel] cpu core tables initialized\n");
+    fb_puts("[", 0, 20, COLOR_WHITE, COLOR_BLACK);
+    fb_puts("  OK  ", 10, 20, COLOR_GREEN, COLOR_BLACK);
+    fb_puts("] ", 70, 20, COLOR_WHITE, COLOR_BLACK);
+    fb_puts("CPU core tables initialised\n", 90, 20, COLOR_WHITE, COLOR_BLACK);
 
     // // test error
     // volatile int a = 1;
@@ -146,6 +157,10 @@ void kmain(void) {
     // kernel heap
     heap_init();
     serial_puts("[kernel] mem management initialised\n");
+    fb_puts("[", 0, 30, COLOR_WHITE, COLOR_BLACK);
+    fb_puts("  OK  ", 10, 30, COLOR_GREEN, COLOR_BLACK);
+    fb_puts("] ", 70, 30, COLOR_WHITE, COLOR_BLACK);
+    fb_puts("Memory management initialised\n", 90, 30, COLOR_WHITE, COLOR_BLACK);
 
     // test this shit rq
     void *test_page = pmm_alloc_page();
