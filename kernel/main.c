@@ -14,8 +14,8 @@
 #include <drivers/keyboard.h>
 #include <drivers/timer.h>
 #include <fs/vfs.h>
-// #include <sched/sched.h>
-// #include <syscall/syscall.h>
+#include <sched/sched.h>
+#include <syscall/syscall.h>
 
 
 
@@ -202,7 +202,7 @@ void kmain(void) {
     timer_init(1000); // 1000Hz
     keyboard_init();
     serial_puts("[kernel] drivers initialised\n");
-    log("Drivers initialised", 'd');
+    log("Drivers initialised", 'o');
 
     // // test
     // for (int i = 0; i < 5; i++) {
@@ -216,9 +216,10 @@ void kmain(void) {
 
     // fs and userspace
     vfs_init();
-    // syscall_init();
-    // sched_init();
-    // serial_puts("[kernel] fs and userspace initialised\n");
+    syscall_init();
+    sched_init();
+    serial_puts("[kernel] fs and userspace initialised\n");
+    log("Filesystem and userspace initialised", 'o');
 
 
 
