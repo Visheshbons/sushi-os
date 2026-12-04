@@ -140,10 +140,16 @@ void fb_fill_rect(size_t x, size_t y, size_t width, size_t height, uint32_t colo
     }
 }
 
+// cursor position
+static size_t cursor_xchar = 0;
+static size_t cursor_ychar = 0;
+
 // clear fb with a color
 void fb_clear(uint32_t color) {
     if (!active_fb) return;
     fb_fill_rect(0, 0, active_fb->width, active_fb->height, color);
+    cursor_xchar = 0;
+    cursor_ychar = 0;
 }
 
 void fb_putc(char c, size_t x, size_t y, uint32_t fg_color, uint32_t bg_color) {
@@ -167,6 +173,8 @@ void fb_putc(char c, size_t x, size_t y, uint32_t fg_color, uint32_t bg_color) {
             }
         }
     }
+    cursor_xchar = x / 8;
+    cursor_ychar = y / 10;
 }
 
 void fb_puts(const char *str, size_t x, size_t y, uint32_t fg_color, uint32_t bg_color) {
@@ -183,6 +191,48 @@ void fb_puts(const char *str, size_t x, size_t y, uint32_t fg_color, uint32_t bg
         }
         str++;
     }
+}
+
+void printfb(const char *str, uint32_t fg_color, uint32_t bg_color) {
+    size_t cursor_x = cursor_xchar * 8;
+    size_t cursor_y = cursor_ychar * 10;
+
+    while (*str) {
+        if (*str == '\n') {
+            cursor_xchar = 0;
+            cursor_ychar++;
+        } else {
+            fb_putc(*str, cursor_x, cursor_y, fg_color, bg_color);
+            cursor_x += 8;  // 8px font width
+            cursor_xchar++;
+        }
+        str++;
+    }
+}
+
+void log(const char *str, char type) {
+    printfb("[", COLOR_WHITE, COLOR_BLACK);
+    switch (type) {
+        case 'e':
+            printfb("ERROR ", COLOR_RED, COLOR_BLACK);
+            break;
+        // todo: add colors for more log types
+        // case 'w':
+        //     printfb(" WARN ", COLOR_YELLOW, COLOR_BLACK);
+        //     break;
+        // case 'i':
+        //     printfb(" INFO ", COLOR_CYAN, COLOR_BLACK);
+        //     break;
+        case 'o':
+            printfb("  OK  ", COLOR_GREEN, COLOR_BLACK);
+            break;
+        default:
+            printfb("kernel", COLOR_WHITE, COLOR_BLACK);
+            break;
+    }
+    printfb("] ", COLOR_WHITE, COLOR_BLACK);
+    printfb(str, COLOR_WHITE, COLOR_BLACK);
+    printfb("\n", COLOR_WHITE, COLOR_BLACK);
 }
 
 // how wide is the fb

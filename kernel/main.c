@@ -118,11 +118,18 @@ void kmain(void) {
     // }
     fb_init(framebuffer_request.response);
     fb_clear(COLOR_BLACK);
-    fb_puts("[ kernel ] boot process started\n", 0, 0, COLOR_WHITE, COLOR_BLACK);
-    fb_puts("[", 0, 10, COLOR_WHITE, COLOR_BLACK);
-    fb_puts("  OK  ", 10, 10, COLOR_GREEN, COLOR_BLACK);
-    fb_puts("] ", 70, 10, COLOR_WHITE, COLOR_BLACK);
-    fb_puts("Framebuffer and serial port initialised\n", 90, 10, COLOR_WHITE, COLOR_BLACK);
+    // fb_puts("[ kernel ] boot process started\n", 0, 0, COLOR_WHITE, COLOR_BLACK);
+    // fb_puts("[", 0, 10, COLOR_WHITE, COLOR_BLACK);
+    // fb_puts("  OK  ", 10, 10, COLOR_GREEN, COLOR_BLACK);
+    // fb_puts("] ", 70, 10, COLOR_WHITE, COLOR_BLACK);
+    // fb_puts("Framebuffer and serial port initialised\n", 90, 10, COLOR_WHITE, COLOR_BLACK);
+    // printfb("[kernel] Boot process started\n", COLOR_WHITE, COLOR_BLACK);
+    // printfb("[", COLOR_WHITE, COLOR_BLACK);
+    // printfb("  OK  ", COLOR_GREEN, COLOR_BLACK);
+    // printfb("] ", COLOR_WHITE, COLOR_BLACK);
+    // printfb("Framebuffer and serial port initialised\n", COLOR_WHITE, COLOR_BLACK);
+    log("boot process started", 'k');
+    log("Framebuffer and serial port initialised", 'o');
 
 
 
@@ -131,10 +138,15 @@ void kmain(void) {
     gdt_init();
     idt_init();
     serial_puts("[kernel] cpu core tables initialized\n");
-    fb_puts("[", 0, 20, COLOR_WHITE, COLOR_BLACK);
-    fb_puts("  OK  ", 10, 20, COLOR_GREEN, COLOR_BLACK);
-    fb_puts("] ", 70, 20, COLOR_WHITE, COLOR_BLACK);
-    fb_puts("CPU core tables initialised\n", 90, 20, COLOR_WHITE, COLOR_BLACK);
+    // fb_puts("[", 0, 20, COLOR_WHITE, COLOR_BLACK);
+    // fb_puts("  OK  ", 10, 20, COLOR_GREEN, COLOR_BLACK);
+    // fb_puts("] ", 70, 20, COLOR_WHITE, COLOR_BLACK);
+    // fb_puts("CPU core tables initialised\n", 90, 20, COLOR_WHITE, COLOR_BLACK);
+    // printfb("[", COLOR_WHITE, COLOR_BLACK);
+    // printfb("  OK  ", COLOR_GREEN, COLOR_BLACK);
+    // printfb("] ", COLOR_WHITE, COLOR_BLACK);
+    // printfb("CPU core tables initialised\n", COLOR_WHITE, COLOR_BLACK);
+    log("CPU core tables initialised", 'o');
 
     // // test error
     // volatile int a = 1;
@@ -157,24 +169,29 @@ void kmain(void) {
     // kernel heap
     heap_init();
     serial_puts("[kernel] mem management initialised\n");
-    fb_puts("[", 0, 30, COLOR_WHITE, COLOR_BLACK);
-    fb_puts("  OK  ", 10, 30, COLOR_GREEN, COLOR_BLACK);
-    fb_puts("] ", 70, 30, COLOR_WHITE, COLOR_BLACK);
-    fb_puts("Memory management initialised\n", 90, 30, COLOR_WHITE, COLOR_BLACK);
+    // fb_puts("[", 0, 30, COLOR_WHITE, COLOR_BLACK);
+    // fb_puts("  OK  ", 10, 30, COLOR_GREEN, COLOR_BLACK);
+    // fb_puts("] ", 70, 30, COLOR_WHITE, COLOR_BLACK);
+    // fb_puts("Memory management initialised\n", 90, 30, COLOR_WHITE, COLOR_BLACK);
+    // printfb("[", COLOR_WHITE, COLOR_BLACK);
+    // printfb("  OK  ", COLOR_GREEN, COLOR_BLACK);
+    // printfb("] ", COLOR_WHITE, COLOR_BLACK);
+    // printfb("Memory management initialised\n", COLOR_WHITE, COLOR_BLACK);
+    log("Memory management initialised", 'o');
 
     // test this shit rq
     void *test_page = pmm_alloc_page();
-    serial_puts("[kernel] Allocated test physical page at: \n");
+    serial_puts("[kernel] Allocated test physical page at: ");
     serial_put_hex((uint64_t)test_page);
     serial_puts("\n");
     char *test_str = kmalloc(32);
-    __builtin_memcpy(test_str, "test message from kmalloc\n", 32);
+    __builtin_memcpy(test_str, "[memory] test message from kmalloc\n", 32);
     serial_puts(test_str);
 
 
 
     // drivers
-    // fb_init(framebuffer_request.response);
+    // fb_init(framebuffer_request.response); // at top
     // timer_init(1000); // 1000Hz
     // keyboard_init();
     // serial_puts("[kernel] drivers initialised\n");

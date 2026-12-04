@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Much cleaner logging to framebuffer (screen)
+- Lots of commented-out code mess in `main.c` (all do the same thing, just diff layers of abstraction)
+
+### Fixed
+
 ## [0.7.0]
 
 ### Added
