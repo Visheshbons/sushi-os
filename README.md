@@ -36,15 +36,33 @@ where this idiot tries to build an os
 │   │   │       │   └── idt.c.o
 │   │   │       └── interrupts
 │   │   │           ├── isr.asm.o
-│   │   │           └── isr.c.o
+│   │   │           ├── isr.c.o
+│   │   │           ├── pic.c.d
+│   │   │           └── pic.c.o
 │   │   ├── drivers
+│   │   │   ├── framebuffer.c.d
 │   │   │   ├── framebuffer.c.o
-│   │   │   └── serial.c.o
+│   │   │   ├── keyboard.c.o
+│   │   │   ├── serial.c.o
+│   │   │   ├── timer.c.d
+│   │   │   └── timer.c.o
+│   │   ├── fs
+│   │   │   └── vfs.c.o
+│   │   ├── lib
+│   │   │   ├── string.c.d
+│   │   │   └── string.c.o
+│   │   ├── main.c.d
 │   │   ├── main.c.o
-│   │   └── mm
-│   │       ├── heap.c.o
-│   │       ├── physical.c.o
-│   │       └── virtual.c.o
+│   │   ├── mm
+│   │   │   ├── heap.c.o
+│   │   │   ├── physical.c.d
+│   │   │   ├── physical.c.o
+│   │   │   └── virtual.c.o
+│   │   ├── sched
+│   │   │   └── sched.c.o
+│   │   └── syscall
+│   │       ├── syscall.c.d
+│   │       └── syscall.c.o
 │   ├── sushi-kernel
 │   └── sushi-os.iso
 ├── CHANGELOG.md
@@ -61,16 +79,27 @@ where this idiot tries to build an os
 │   │       ├── interrupts
 │   │       │   ├── isr.asm
 │   │       │   ├── isr.c
-│   │       │   └── isr.h
+│   │       │   ├── isr.h
+│   │       │   ├── pic.c
+│   │       │   └── pic.h
 │   │       └── io.h
 │   ├── drivers
 │   │   ├── framebuffer.c
 │   │   ├── framebuffer.h
+│   │   ├── keyboard.c
+│   │   ├── keyboard.h
 │   │   ├── serial.c
-│   │   └── serial.h
+│   │   ├── serial.h
+│   │   ├── timer.c
+│   │   └── timer.h
 │   ├── fs
+│   │   ├── vfs.c
+│   │   └── vfs.h
 │   ├── include
-│   │   └── limine.h
+│   │   ├── limine.h
+│   │   └── string.h
+│   ├── lib
+│   │   └── string.c
 │   ├── main.c
 │   ├── mm
 │   │   ├── heap.c
@@ -80,7 +109,11 @@ where this idiot tries to build an os
 │   │   ├── virtual.c
 │   │   └── virtual.h
 │   ├── sched
+│   │   ├── sched.c
+│   │   └── sched.h
 │   └── syscall
+│       ├── syscall.c
+│       └── syscall.h
 ├── libc
 ├── limine
 │   ├── BOOTAA64.EFI
@@ -105,7 +138,7 @@ where this idiot tries to build an os
 ├── README.md
 └── userspace
 
-31 directories, 63 files
+36 directories, 91 files
 ```
 (git doesn't commit empty dirs so `tree` is helpful)
 
