@@ -26,7 +26,7 @@ void timer_init(uint32_t frequency) {
     outb(PIT_CHANNEL0_PORT, (uint8_t)(divisor & 0xFF));
     outb(PIT_CHANNEL0_PORT, (uint8_t)((divisor >> 8) & 0xFF));
 
-    serial_puts("[Timer] PIT initialized at 1000Hz.\n");
+    serial_puts("[Timer] PIT initialized.\n");
 }
 
 uint64_t timer_get_ticks(void) {

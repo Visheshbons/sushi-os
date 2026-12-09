@@ -1,6 +1,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>
+#include <string.h>
 #include <limine.h> // bootloader, pulls from ./include/limine.h
 
 // todo:
@@ -166,7 +167,11 @@ void kmain(void) {
         hcf(); // cant do mem management without THE FUCKING MEMORTY MAP
     }
     // physical
-    pmm_init(memmap_request.response, hhdm_request.response->offset);
+    if (!pmm_init(memmap_request.response, hhdm_request.response->offset)) {
+        serial_puts("[kernel] FATAL: physical memory manager failed to initialise\n");
+        log("Physical memory manager failed to initialise", 'e');
+        hcf();
+    }
     serial_puts("[kernel] pmm initialised\n");
     log("Physical memory management initialised", 'd');
     // virtual
@@ -188,20 +193,36 @@ void kmain(void) {
 
     // test this shit rq
     void *test_page = pmm_alloc_page();
-    serial_puts("[kernel] Allocated test physical page at: ");
-    serial_put_hex((uint64_t)test_page);
-    serial_puts("\n");
-    log("Allocated test physical page", 'd');
-    char *test_str = kmalloc(32);
-    __builtin_memcpy(test_str, "[memory] test message from kmalloc\n", 32);
-    serial_puts(test_str);
-    log(test_str, 'd');
+    if (test_page) {
+        serial_puts("[kernel] Allocated test physical page at: ");
+        serial_put_hex((uint64_t)test_page);
+        serial_puts("\n");
+        log("Allocated test physical page", 'd');
+    } else {
+        log("Failed to allocate test physical page", 'e');
+    }
+
+    // +1 so the copy includes the NUL terminator (otherwise puts reads past the buffer)
+    const char *test_msg = "[memory] test message from kmalloc\n";
+    size_t test_len = strlen(test_msg) + 1;
+    char *test_str = kmalloc(test_len);
+    if (test_str) {
+        memcpy(test_str, test_msg, test_len);
+        serial_puts(test_str);
+        log(test_str, 'd');
+    } else {
+        log("Failed to allocate test string", 'e');
+    }
 
 
 
 
     // pic
     pic_remap();
+    // dont rely on whatever mask the BIOS left behind: explicitly enable the
+    // lines we actually use (IRQ0 timer, IRQ1 keyboard)
+    pic_unmask_irq(0);
+    pic_unmask_irq(1);
     serial_puts("[kernel] pic remapped\n");
     log("Programmable Interrupt Controller remapped", 'd');
 

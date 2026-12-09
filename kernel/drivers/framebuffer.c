@@ -164,9 +164,9 @@ void fb_putc(char c, size_t x, size_t y, uint32_t fg_color, uint32_t bg_color) {
 
     for (size_t row = 0; row < 8; row++) {
         uint8_t line = glyph[row];
-        for (size_t col = 8; col > 0; col--) {
+        for (size_t col = 0; col < 8; col++) {
             // LSB-first: Bit 0 is col 0 (leftmost pixel), Bit 7 is col 7 (rightmost pixel)
-            if (line & (1 << col)) {
+            if (line & (1u << col)) {
                 fb_put_pixel(x + col, y + row, fg_color);
             } else {
                 fb_put_pixel(x + col, y + row, bg_color);
@@ -199,6 +199,10 @@ void printfb(const char *str, uint32_t fg_color, uint32_t bg_color) {
 
     while (*str) {
         if (*str == '\n') {
+            // advance the local drawing cursor too, not just the global one,
+            // otherwise embedded newlines keep drawing on the same line
+            cursor_x = 0;
+            cursor_y += 10; // 8 for height and 2 for spacing
             cursor_xchar = 0;
             cursor_ychar++;
         } else {

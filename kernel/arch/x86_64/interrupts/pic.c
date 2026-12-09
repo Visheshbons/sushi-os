@@ -49,6 +49,15 @@ void pic_send_eoi(uint8_t irq) {
     outb(PIC1_COMMAND, 0x20);     // send EOI to master PIC
 }
 
+void pic_unmask_irq(uint8_t irq) {
+    uint16_t port = (irq < 8) ? PIC1_DATA : PIC2_DATA;
+    uint8_t line = (irq < 8) ? irq : (uint8_t)(irq - 8);
+
+    // clearing a mask bit enables that IRQ line
+    uint8_t mask = inb(port);
+    outb(port, (uint8_t)(mask & ~(1u << line)));
+}
+
 void pic_disable(void) {
     outb(PIC1_DATA, 0xFF);
     outb(PIC2_DATA, 0xFF);

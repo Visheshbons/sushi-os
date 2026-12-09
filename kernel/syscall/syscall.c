@@ -3,6 +3,9 @@
 
 // universal syscall handler for all syscalls
 uint64_t syscall_handler(uint64_t syscall_number, uint64_t arg1, uint64_t arg2, uint64_t arg3) {
+    (void)arg2;
+    (void)arg3;
+
     switch (syscall_number) {
         case 0: // sys_read stub
             return 0;

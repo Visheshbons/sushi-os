@@ -9,8 +9,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- String/Memory helpers (`memset`, `memcpy`, `memmove`, `memcmp`, `strlen`, `strcmp`, `strcpy`)
+- `pic_unmask_irq()` so IRQ lines can be enabled explicitly
+
+### Fixed
+
+- Fixed off-by-one in `fb_putc` that was messing up the fb output (onscreen log)
+- Fixed `printfb` not newlining at embedded `\n`
+- Fixed out-of-bounds read from `kmalloc` not being nul-terminated
+- Fixed alignment of PMM bitmap so it can't mark its own page as free
+- `pmm_init` now actually tells us if it fails so we can kernel panic
+- Timer and keybourd interrupts now are unmasked instead of BIOS masked
+- Freshly allocated physical pages are now zeroed in `pmm_alloc_page`
+
+### Changed
+
+- Added `-MMD -MP` header dependency tracking so editing a header rebuilds the files that include it
+- Added `-fno-tree-loop-distribute-patterns` so the string helpers are not rewritten into calls to themselves
+
+## [0.13.0]
+
+### Added
+
 - Remapped 8259 PIC so the master and slave PICs dont interfere with CPU exceptions
 - Added IRQ stubs to match the exception stubs
+- Registered IRQs in `idt.c`
+- Handled IRQs in `isr.c`
 
 ## [0.12.0]
 
@@ -142,7 +166,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <hr>
 
-[[unreleased](https://github.com/Visheshbons/sushi-os/compare/v0.12.0...HEAD)] \
+[[unreleased](https://github.com/Visheshbons/sushi-os/compare/v0.13.0...HEAD)] \
+[[0.13.0](https://github.com/Visheshbons/sushi-os/compare/v0.12.0...v0.13.0)] \
 [[0.12.0](https://github.com/Visheshbons/sushi-os/compare/v0.11.0...v0.12.0)]
 [[0.11.0](https://github.com/Visheshbons/sushi-os/compare/v0.10.0...v0.11.0)]
 [[0.10.0](https://github.com/Visheshbons/sushi-os/compare/v0.9.0...v0.10.0)]
