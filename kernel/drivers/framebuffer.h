@@ -27,5 +27,11 @@ void fb_puts(const char *str, size_t x, size_t y, uint32_t fg_color, uint32_t bg
 void printfb(const char *str, uint32_t fg_color, uint32_t bg_color);
 void log(const char *str, char type);
 
+// cursor-based console helpers
+void fb_putc_cursor(char c, uint32_t fg_color, uint32_t bg_color);
+void fb_backspace(void);
+void fb_set_cursor(size_t xchar, size_t ychar);
+void fb_get_cursor(size_t *xchar, size_t *ychar);
+
 size_t fb_get_width(void);
 size_t fb_get_height(void);

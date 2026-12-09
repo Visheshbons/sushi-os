@@ -3,6 +3,7 @@
 #include <arch/x86_64/interrupts/isr.h>
 #include <arch/x86_64/interrupts/pic.h>
 #include <drivers/timer.h>
+#include <drivers/keyboard.h>
 #include <drivers/serial.h>
 #include <drivers/framebuffer.h>
 
@@ -81,8 +82,7 @@ void irq_handler(struct interrupt_frame *frame) {
         timer_handler();
     } else if (irq == 1) {
         // keyboard press (IRQ1)
-        // char c = keyboard_getchar(); -> handle scan code here!
-        // TODO TODO TODO
+        keyboard_handle_irq();
     }
 
     // send eoi to pic (end of interrupt), (programmable interrupt controller)

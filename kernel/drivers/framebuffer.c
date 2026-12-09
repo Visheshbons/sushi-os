@@ -1,4 +1,5 @@
 #include <drivers/framebuffer.h>
+#include <string.h>
 
 // fb for limine
 static struct limine_framebuffer *active_fb = NULL;
@@ -177,6 +178,28 @@ void fb_putc(char c, size_t x, size_t y, uint32_t fg_color, uint32_t bg_color) {
     cursor_ychar = y / 10;
 }
 
+static void fb_scroll_if_needed(void) {
+    if (!active_fb) return;
+    size_t max_rows = active_fb->height / 10;
+    if (max_rows == 0) return;
+    if (cursor_ychar < max_rows) return;
+
+    size_t row_bytes = active_fb->pitch; // bytes per pixel row
+    size_t char_row_bytes = row_bytes * 10; // 10 pixel rows per text row
+    size_t total_bytes = row_bytes * active_fb->height;
+    volatile uint8_t *base = (volatile uint8_t *)active_fb->address;
+
+    // move screen up by one text row
+    size_t move_bytes = total_bytes - char_row_bytes;
+    memmove((void *)base, (void *)(base + char_row_bytes), move_bytes);
+
+    // clear last text row
+    size_t last_y = (max_rows - 1) * 10;
+    fb_fill_rect(0, last_y, active_fb->width, active_fb->height - last_y, COLOR_BLACK);
+
+    cursor_ychar = max_rows - 1;
+}
+
 void fb_puts(const char *str, size_t x, size_t y, uint32_t fg_color, uint32_t bg_color) {
     size_t cursor_x = x;
     size_t cursor_y = y;
@@ -202,9 +225,10 @@ void printfb(const char *str, uint32_t fg_color, uint32_t bg_color) {
             // advance the local drawing cursor too, not just the global one,
             // otherwise embedded newlines keep drawing on the same line
             cursor_x = 0;
-            cursor_y += 10; // 8 for height and 2 for spacing
-            cursor_xchar = 0;
             cursor_ychar++;
+            cursor_xchar = 0;
+            fb_scroll_if_needed();
+            cursor_y = cursor_ychar * 10;
         } else {
             fb_putc(*str, cursor_x, cursor_y, fg_color, bg_color);
             cursor_x += 8;  // 8px font width
@@ -214,8 +238,70 @@ void printfb(const char *str, uint32_t fg_color, uint32_t bg_color) {
     }
 }
 
+void fb_putc_cursor(char c, uint32_t fg_color, uint32_t bg_color) {
+    if (!active_fb) return;
+
+    if (c == '\n') {
+        cursor_xchar = 0;
+        cursor_ychar++;
+        fb_scroll_if_needed();
+        return;
+    }
+
+    if (c == '\r') {
+        cursor_xchar = 0;
+        return;
+    }
+
+    if (c == '\t') {
+        size_t spaces = 4 - (cursor_xchar % 4);
+        for (size_t i = 0; i < spaces; i++) fb_putc_cursor(' ', fg_color, bg_color);
+        return;
+    }
+
+    size_t max_cols = active_fb->width / 8;
+    if (max_cols > 0 && cursor_xchar >= max_cols) {
+        cursor_xchar = 0;
+        cursor_ychar++;
+        fb_scroll_if_needed();
+    }
+
+    fb_putc(c, cursor_xchar * 8, cursor_ychar * 10, fg_color, bg_color);
+    cursor_xchar++;
+
+    if (max_cols > 0 && cursor_xchar >= max_cols) {
+        cursor_xchar = 0;
+        cursor_ychar++;
+        fb_scroll_if_needed();
+    }
+}
+
+void fb_backspace(void) {
+    if (!active_fb) return;
+    if (cursor_xchar == 0) {
+        if (cursor_ychar == 0) return;
+        cursor_ychar--;
+        size_t max_cols = active_fb->width / 8;
+        cursor_xchar = (max_cols > 0) ? (max_cols - 1) : 0;
+    } else {
+        cursor_xchar--;
+    }
+    fb_fill_rect(cursor_xchar * 8, cursor_ychar * 10, 8, 10, COLOR_BLACK);
+}
+
+void fb_set_cursor(size_t xchar, size_t ychar) {
+    cursor_xchar = xchar;
+    cursor_ychar = ychar;
+}
+
+void fb_get_cursor(size_t *xchar, size_t *ychar) {
+    if (xchar) *xchar = cursor_xchar;
+    if (ychar) *ychar = cursor_ychar;
+}
+
 void log(const char *str, char type) {
     // todo: add option in boot config to control logging (show all, only show OK, show none)
+    // compile-time as well?
     printfb("[", COLOR_WHITE, COLOR_BLACK);
     switch (type) {
         case 'e':

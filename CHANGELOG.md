@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0]
+
+### Added
+
+- Kernel tty-style console (`kernel/drivers/console.c`/`.h`) with line-buffered input, echo, backspace, and a built-in shell
+- Built-in shell commands: `help`, `clear`, `echo`, `ticks`, `uptime`, `mem`, `uname`, `halt`/`poweroff`/`exit`, `reboot`
+- Framebuffer cursor helpers (`fb_putc_cursor`, `fb_backspace`, `fb_set_cursor`/`fb_get_cursor`) and basic screen scrolling
+- Interrupt-driven PS/2 keyboard input with a ring buffer, plus shift/caps handling
+
+### Fixed
+
+- IRQ1 (keyboard) is now handled in the IRQ handler and feeds the keyboard buffer (was unmasked but ignored)
+- `keyboard_getchar()` now blocks on interrupt-driven input instead of polling the PS/2 controller
+- `kmain` initializes the console and drops into the kernel shell instead of the idle halt loop
+
 ## [0.14.0]
 
 ### Added

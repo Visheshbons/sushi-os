@@ -16,6 +16,7 @@
 #include <drivers/framebuffer.h>
 #include <drivers/keyboard.h>
 #include <drivers/timer.h>
+#include <drivers/console.h>
 #include <fs/vfs.h>
 #include <sched/sched.h>
 #include <syscall/syscall.h>
@@ -254,15 +255,20 @@ void kmain(void) {
 
 
 
+    // console
+    console_init();
+    log("Console initialised", 'o');
+
     // hardware interrupts
     // only after timer works
     asm volatile("sti");
     serial_puts("[kernel] hardware interrupts enabled\n");
     log("Hardware interrupts enabled", 'o');
 
+    // run kernel tty console (does not return)
+    console_run_shell();
 
-
-    // idle thread
+    // idle thread (fallback)
     for (;;) {
         asm volatile("hlt");
     }
