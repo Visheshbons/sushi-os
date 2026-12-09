@@ -81,7 +81,7 @@ bool pmm_init(struct limine_memmap_response *memmap, uint64_t hhdm_offset) {
     // mark everything as 1 for init
     memset(bitmap, 0xFF, bitmap_size);
 
-    // 4. mark usable mem as free
+    // mark usable mem as free
     free_frames = 0;
     for (uint64_t i = 0; i < memmap->entry_count; i++) {
         struct limine_memmap_entry *entry = memmap->entries[i];
