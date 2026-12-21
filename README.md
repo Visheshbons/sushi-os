@@ -31,22 +31,33 @@ where this idiot tries to build an os
 │   │   │   └── x86_64
 │   │   │       ├── gdt
 │   │   │       │   ├── gdt.asm.o
+│   │   │       │   ├── gdt.c.d
 │   │   │       │   └── gdt.c.o
 │   │   │       ├── idt
+│   │   │       │   ├── idt.c.d
 │   │   │       │   └── idt.c.o
-│   │   │       └── interrupts
-│   │   │           ├── isr.asm.o
-│   │   │           ├── isr.c.o
-│   │   │           ├── pic.c.d
-│   │   │           └── pic.c.o
+│   │   │       ├── interrupts
+│   │   │       │   ├── isr.asm.o
+│   │   │       │   ├── isr.c.d
+│   │   │       │   ├── isr.c.o
+│   │   │       │   ├── pic.c.d
+│   │   │       │   └── pic.c.o
+│   │   │       ├── usermode.asm.o
+│   │   │       ├── usermode.c.d
+│   │   │       └── usermode.c.o
 │   │   ├── drivers
+│   │   │   ├── console.c.d
+│   │   │   ├── console.c.o
 │   │   │   ├── framebuffer.c.d
 │   │   │   ├── framebuffer.c.o
+│   │   │   ├── keyboard.c.d
 │   │   │   ├── keyboard.c.o
+│   │   │   ├── serial.c.d
 │   │   │   ├── serial.c.o
 │   │   │   ├── timer.c.d
 │   │   │   └── timer.c.o
 │   │   ├── fs
+│   │   │   ├── vfs.c.d
 │   │   │   └── vfs.c.o
 │   │   ├── lib
 │   │   │   ├── string.c.d
@@ -54,15 +65,19 @@ where this idiot tries to build an os
 │   │   ├── main.c.d
 │   │   ├── main.c.o
 │   │   ├── mm
+│   │   │   ├── heap.c.d
 │   │   │   ├── heap.c.o
 │   │   │   ├── physical.c.d
 │   │   │   ├── physical.c.o
+│   │   │   ├── virtual.c.d
 │   │   │   └── virtual.c.o
 │   │   ├── sched
+│   │   │   ├── sched.c.d
 │   │   │   └── sched.c.o
 │   │   └── syscall
 │   │       ├── syscall.c.d
-│   │       └── syscall.c.o
+│   │       ├── syscall.c.o
+│   │       └── syscall_entry.asm.o
 │   ├── sushi-kernel
 │   └── sushi-os.iso
 ├── CHANGELOG.md
@@ -82,8 +97,13 @@ where this idiot tries to build an os
 │   │       │   ├── isr.h
 │   │       │   ├── pic.c
 │   │       │   └── pic.h
-│   │       └── io.h
+│   │       ├── io.h
+│   │       ├── usermode.asm
+│   │       ├── usermode.c
+│   │       └── usermode.h
 │   ├── drivers
+│   │   ├── console.c
+│   │   ├── console.h
 │   │   ├── framebuffer.c
 │   │   ├── framebuffer.h
 │   │   ├── keyboard.c
@@ -113,6 +133,7 @@ where this idiot tries to build an os
 │   │   └── sched.h
 │   └── syscall
 │       ├── syscall.c
+│       ├── syscall_entry.asm
 │       └── syscall.h
 ├── libc
 ├── limine
@@ -138,7 +159,7 @@ where this idiot tries to build an os
 ├── README.md
 └── userspace
 
-36 directories, 91 files
+36 directories, 112 files
 ```
 (git doesn't commit empty dirs so `tree` is helpful)
 

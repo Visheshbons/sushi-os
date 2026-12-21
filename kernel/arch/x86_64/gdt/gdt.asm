@@ -1,5 +1,6 @@
 [bits 64]
 global gdt_flush
+global tss_flush
 
 gdt_flush:
     lgdt [rdi]              ; load new GDT pointer passed in RDI
@@ -18,3 +19,7 @@ gdt_flush:
     push rax
     push rdi                ; push return address back
     retfq
+
+tss_flush:
+    ltr di                  ; load task register with TSS selector (arg in DI)
+    ret

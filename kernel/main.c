@@ -20,6 +20,7 @@
 #include <fs/vfs.h>
 #include <sched/sched.h>
 #include <syscall/syscall.h>
+#include <arch/x86_64/usermode.h>
 
 
 
@@ -258,6 +259,10 @@ void kmain(void) {
     // console
     console_init();
     log("Console initialised", 'o');
+
+    // step 1 smoke test: enter ring 3 and issue write/exit syscalls
+    // (does not return; remove this call once a real userspace loader exists)
+    usermode_enter_test();
 
     // hardware interrupts
     // only after timer works

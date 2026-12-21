@@ -5,7 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.16.0]
+
+### Added
+
+- Ring 3 / usermode transition via `iretq` (`kernel/arch/x86_64/usermode.{c,h,asm}`) with a smoke-test userspace stub
+- 64-bit TSS (RSP0) installed in the GDT and `tss_set_rsp0()` for ring3->ring0 stack switching (`kernel/arch/x86_64/gdt/*`)
+- `syscall`/`sysret` MSR setup (EFER/STAR/LSTAR/SFMASK) and a syscall entry/dispatcher (`kernel/syscall/syscall_entry.asm`, `kernel/syscall/syscall.{c,h}`)
+- Initial syscall ABI (write/read/exit) and a ring-3 smoke test invoked from `kmain`
+- Suffered after having to relearn the entire codebase bc I didn't touch the code for a while
+
+### Changed
+
+- `syscall_init()` now enables real syscall/sysret handling (LSTAR) instead of being a stub
 
 ## [0.15.0]
 
