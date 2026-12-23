@@ -1,6 +1,8 @@
 #include <syscall/syscall.h>
 #include <drivers/serial.h>
 #include <arch/x86_64/gdt/gdt.h>
+#include <sched/sched.h>
+#include <drivers/timer.h>
 #include <stdint.h>
 
 #define MSR_EFER  0xC0000080
@@ -12,7 +14,7 @@
 
 extern void syscall_entry(void);
 
-// kernel stack used when entering from ring 3 via syscall (single-core, step 1)
+// kernel stack used when entering from ring 3 via syscall (bootstrap / fallback)
 static uint8_t syscall_kernel_stack[16384] __attribute__((aligned(16)));
 uint64_t syscall_kernel_stack_top = 0;
 
@@ -45,14 +47,7 @@ static uint64_t sys_read(uint64_t fd, char *buf, uint64_t len) {
 }
 
 static void sys_exit(uint64_t code) {
-    serial_puts("\n[user] process exited with code ");
-    serial_put_hex(code);
-    serial_puts("\n");
-    // no scheduler/kill yet: just halt this core
-    asm volatile ("cli");
-    for (;;) {
-        asm volatile ("hlt");
-    }
+    sched_exit(code);
 }
 
 uint64_t syscall_dispatch(struct syscall_frame *frame) {
@@ -68,6 +63,15 @@ uint64_t syscall_dispatch(struct syscall_frame *frame) {
             return sys_read(arg1, (char *)arg2, arg3);
         case SYSCALL_WRITE:
             return sys_write(arg1, (const char *)arg2, arg3);
+        case SYS_GETPID:
+            return sched_getpid();
+        case SYS_YIELD:
+            sched_yield();
+            return 0;
+        case SYS_SLEEP:
+            // arg1 = milliseconds (approx, based on PIT Hz configured as 1000)
+            sched_sleep_ticks(arg1);
+            return 0;
         case SYSCALL_EXIT:
             sys_exit(arg1);
             return 0;
@@ -90,8 +94,6 @@ void syscall_init(void) {
     wrmsr(MSR_EFER, efer);
 
     // STAR: syscall CS/SS base in bits 47:32, sysret base in bits 63:48.
-    // For SYSRET to 64-bit user: CS = base+16 | 3, SS = base+8 | 3.
-    // We set sysret base so that SS = 0x18|3 = 0x1b (GDT_USER_DATA) and CS = 0x20|3 = 0x23 (GDT_USER_CODE).
     // sysret base = GDT_USER_DATA - 8 = 0x10 (so +8 => 0x18, +16 => 0x20)
     uint64_t star = ((uint64_t)(GDT_USER_DATA - 8) << 48) | ((uint64_t)GDT_KERNEL_CODE << 32);
     wrmsr(MSR_STAR, star);
@@ -99,7 +101,7 @@ void syscall_init(void) {
     // LSTAR: syscall entry point
     wrmsr(MSR_LSTAR, (uint64_t)syscall_entry);
 
-    // SFMASK: clear IF (bit 9) on syscall entry (disable interrupts in kernel syscall path for now)
+    // SFMASK: clear IF (bit 9) on syscall entry
     wrmsr(MSR_SFMASK, (1ULL << 9));
 
     serial_puts("[syscall] syscall/sysret initialized (LSTAR set)\n");

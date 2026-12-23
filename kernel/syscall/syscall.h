@@ -3,7 +3,10 @@
 
 #define SYSCALL_READ  0
 #define SYSCALL_WRITE 1
+#define SYS_GETPID    39
 #define SYSCALL_EXIT  60
+#define SYS_YIELD     24
+#define SYS_SLEEP     35
 
 struct syscall_frame {
     uint64_t r15;

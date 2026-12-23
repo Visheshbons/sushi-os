@@ -115,7 +115,7 @@ isr_common_stub:
     pop rbx
     pop rax
 
-    add rsp, 16             ; ~nuke~ clean the pushed int_no and err_code
+    add rsp, 16             ; clean the pushed int_no and err_code
     iretq
 
 irq_common_stub:
@@ -135,8 +135,9 @@ irq_common_stub:
     push r14
     push r15
 
-    mov rdi, rsp            ; Pass pointer to struct interrupt_frame
+    mov rdi, rsp            ; pointer to struct interrupt_frame
     call irq_handler
+    mov rsp, rax            ; scheduler may switch stacks (returns rsp to resume)
 
     pop r15
     pop r14

@@ -260,12 +260,11 @@ void kmain(void) {
     console_init();
     log("Console initialised", 'o');
 
-    // step 1 smoke test: enter ring 3 and issue write/exit syscalls
-    // (does not return; remove this call once a real userspace loader exists)
+    // step 2 smoke test: schedule a ring 3 process (runs via scheduler + IRQ0)
     usermode_enter_test();
 
-    // hardware interrupts
-    // only after timer works
+    // start scheduler and enable interrupts (preemptive multitasking begins)
+    sched_start();
     asm volatile("sti");
     serial_puts("[kernel] hardware interrupts enabled\n");
     log("Hardware interrupts enabled", 'o');

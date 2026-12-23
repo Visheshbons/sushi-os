@@ -4,7 +4,7 @@ global user_stub_start
 global user_stub_end
 
 ; void enter_ring3(uint64_t user_rip, uint64_t user_rsp)
-; Enters ring 3 via iretq. Arguments: rdi=user_rip, rsi=user_rsp
+; (kept for manual use; scheduler now enters usermode via iret frame)
 enter_ring3:
     cli
     mov ax, 0x1B            ; user data selector (GDT_USER_DATA | RPL3 = 0x18|3)
@@ -25,12 +25,34 @@ enter_ring3:
     iretq
 
 ; A tiny userspace payload copied to a user-mapped page.
-; Uses syscall (Linux-style numbers we chose): write=1, exit=60.
+; Uses syscall ABI: write=1, getpid=39, yield=24, sleep=35(ms), exit=60.
 user_stub_start:
+    ; write greeting
     lea rsi, [rel .msg]
-    mov rdi, 1              ; fd = 1
+    mov rdi, 1
     mov rdx, .msg_end - .msg
     mov rax, 1              ; SYS_WRITE
+    syscall
+
+    ; getpid
+    mov rax, 39             ; SYS_GETPID
+    syscall
+    ; (pid in rax, we don't format it here; kernel can log it if needed)
+
+    ; yield
+    mov rax, 24             ; SYS_YIELD
+    syscall
+
+    ; sleep 100ms
+    mov rdi, 100
+    mov rax, 35             ; SYS_SLEEP
+    syscall
+
+    ; write bye
+    lea rsi, [rel .msg2]
+    mov rdi, 1
+    mov rdx, .msg2_end - .msg2
+    mov rax, 1
     syscall
 
     xor rdi, rdi            ; exit code 0
@@ -41,7 +63,10 @@ user_stub_start:
     jmp .hang
 
 .msg:
-    db "[user] hello from ring 3 via syscall!", 10
+    db "[user] hello from ring 3 (pid via getpid, then yield+sleep)", 10
 .msg_end:
+.msg2:
+    db "[user] bye from ring 3", 10
+.msg2_end:
 
 user_stub_end:

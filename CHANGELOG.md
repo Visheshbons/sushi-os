@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [0.17.0]
+
+### Added
+
+- Process/task model (`kernel/sched/sched.{c,h}`): pid/ppid/state/name, kernel stack, saved context (`interrupt_frame`), CR3, user flag, sleep ticks, cwd/fd placeholders
+- Preemptive context switching on PIT IRQ0: IRQ stub returns scheduler-selected `rsp`, switches CR3 and updates TSS.RSP0/syscall kernel stack
+- Kernel task creation (`sched_create_kernel_task`) and user-process creation from a mapped user image (`sched_create_user_process`)
+- Basic process syscalls: `getpid` (39), `yield` (24), `sleep` (35, ms ticks), and `exit` (60) wired into the scheduler
+- Ring-3 smoke test scheduled as a real user process (exercises `write/getpid/yield/sleep/exit`)
+
+### Changed
+
+- Initial syscall ABI now handles getpid/yield/sleep as well
+- IRQ path (`isr.asm`/`isr.c`) supports scheduler-driven stack/context switching on timer ticks
+- `kmain` starts the scheduler (`sched_start`) and enables interrupts for preemptive multitasking
+
 ## [0.16.0]
 
 ### Added

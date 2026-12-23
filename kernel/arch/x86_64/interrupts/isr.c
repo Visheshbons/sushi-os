@@ -6,6 +6,7 @@
 #include <drivers/keyboard.h>
 #include <drivers/serial.h>
 #include <drivers/framebuffer.h>
+#include <sched/sched.h>
 
 static const char *exception_messages[32] = {
     "Division By Zero",
@@ -74,12 +75,15 @@ void exception_handler(struct interrupt_frame *frame) {
     }
 }
 
-void irq_handler(struct interrupt_frame *frame) {
+uint64_t irq_handler(struct interrupt_frame *frame) {
     uint8_t irq = frame->int_no - 32;
+    uint64_t rsp = (uint64_t)frame;
 
     if (irq == 0) {
         // timer tick (IRQ0)
         timer_handler();
+        // preemptive scheduling: may return a different task's frame
+        rsp = sched_tick(frame);
     } else if (irq == 1) {
         // keyboard press (IRQ1)
         keyboard_handle_irq();
@@ -87,4 +91,5 @@ void irq_handler(struct interrupt_frame *frame) {
 
     // send eoi to pic (end of interrupt), (programmable interrupt controller)
     pic_send_eoi(irq);
+    return rsp;
 }
