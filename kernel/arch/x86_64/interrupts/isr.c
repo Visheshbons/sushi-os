@@ -7,6 +7,7 @@
 #include <drivers/serial.h>
 #include <drivers/framebuffer.h>
 #include <sched/sched.h>
+#include <mm/mmap.h>
 
 static const char *exception_messages[32] = {
     "Division By Zero",
@@ -39,6 +40,42 @@ static const char *exception_messages[32] = {
 };
 
 void exception_handler(struct interrupt_frame *frame) {
+    // page fault: try to handle (user stack growth / demand mapping)
+    if (frame->int_no == 14) {
+        uint64_t cr2;
+        asm volatile ("mov %%cr2, %0" : "=r"(cr2));
+        if (vmm_handle_page_fault(cr2, frame->err_code)) {
+            return; // handled, resume
+        }
+        // unhandled page fault: if from user mode, kill the process
+        if (frame->cs & 0x3) {
+            serial_puts("[pf] unhandled user page fault addr=");
+            serial_put_hex(cr2);
+            serial_puts(" rip=");
+            serial_put_hex(frame->rip);
+            serial_puts("\n");
+            sched_exit(139);
+            return;
+        }
+        // kernel page fault falls through to panic
+        fb_clear(COLOR_RED);
+        serial_puts("\n========================================\n");
+        serial_puts("KERNEL PANIC: Page Fault\n");
+        serial_puts("Exception #: ");
+        serial_put_hex(frame->int_no);
+        serial_puts("\nError Code:  ");
+        serial_put_hex(frame->err_code);
+        serial_puts("\nRIP:         ");
+        serial_put_hex(frame->rip);
+        serial_puts("\nRSP:         ");
+        serial_put_hex(frame->rsp);
+        serial_puts("\nCR2 (Addr):  ");
+        serial_put_hex(cr2);
+        serial_puts("\n========================================\n");
+        asm volatile ("cli");
+        for (;;) { asm volatile ("hlt"); }
+    }
+
     // Turn the screen red so you immediately see a panic visually
     fb_clear(COLOR_RED);
 
@@ -58,13 +95,13 @@ void exception_handler(struct interrupt_frame *frame) {
     serial_puts("\nRSP:         ");
     serial_put_hex(frame->rsp);
 
-    // if its a page fault then print the faulty address
-    if (frame->int_no == 14) {
-        uint64_t cr2;
-        asm volatile ("mov %%cr2, %0" : "=r"(cr2));
-        serial_puts("\nCR2 (Addr):  ");
-        serial_put_hex(cr2);
-    }
+    // // if its a page fault then print the faulty address
+    // if (frame->int_no == 14) {
+    //     uint64_t cr2;
+    //     asm volatile ("mov %%cr2, %0" : "=r"(cr2));
+    //     serial_puts("\nCR2 (Addr):  ");
+    //     serial_put_hex(cr2);
+    // }
 
     serial_puts("\n========================================\n");
 

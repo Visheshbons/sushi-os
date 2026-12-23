@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0]
+
+### Added
+
+- Per-process VMM (`kernel/mm/virtual.{c,h}`): new address spaces (clone kernel higher-half), HHDM helpers, virt->phys, map user ranges
+- ELF64 loader (`kernel/mm/elf.{c,h}`): validates/loads PT_LOAD segments into a new user address space, zeros BSS, maps user stack, sets up initial stack (argc/argv/envp/auxv)
+- Anonymous `brk`/`mmap`/`munmap` support (`kernel/mm/mmap.{c,h}`) and page-fault handling for user stack growth / user faults
+- Syscalls: `brk` (12), `mmap` (9, anonymous), `munmap` (11)
+- Ring-3 smoke test now runs in its own per-process address space (CR3 switched by scheduler)
+
+### Changed
+
+- `task_t` extended with user stack/brk/mmap layout fields; `sched_create_user_process()` takes brk/stack bounds
+- Page-fault handler handles user stack growth and kills on unhandled user faults
+
 ## [0.17.0]
 
 ### Added
@@ -214,7 +229,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <hr>
 
-[[unreleased](https://github.com/Visheshbons/sushi-os/compare/v0.14.0...HEAD)] \
+[[unreleased](https://github.com/Visheshbons/sushi-os/compare/v0.18.0...HEAD)] \
+[[0.18.0](https://github.com/Visheshbons/sushi-os/compare/v0.17.0...v0.18.0)] \
+[[0.17.0](https://github.com/Visheshbons/sushi-os/compare/v0.16.0...v0.17.0)] \
+[[0.16.0](https://github.com/Visheshbons/sushi-os/compare/v0.15.0...v0.16.0)] \
+[[0.15.0](https://github.com/Visheshbons/sushi-os/compare/v0.14.0...v0.15.0)] \
 [[0.14.0](https://github.com/Visheshbons/sushi-os/compare/v0.13.0...v0.14.0)] \
 [[0.13.0](https://github.com/Visheshbons/sushi-os/compare/v0.12.0...v0.13.0)] \
 [[0.12.0](https://github.com/Visheshbons/sushi-os/compare/v0.11.0...v0.12.0)]

@@ -162,7 +162,8 @@ static uint64_t make_user_frame(task_t *t, uint64_t entry, uint64_t user_rsp) {
     return (uint64_t)f;
 }
 
-int sched_create_user_process(const char *name, uint64_t entry, uint64_t user_rsp, uint64_t cr3_phys) {
+int sched_create_user_process(const char *name, uint64_t entry, uint64_t user_rsp, uint64_t cr3_phys,
+                              uint64_t brk_start, uint64_t user_stack_low) {
     int slot = find_free_slot();
     if (slot < 0) return -1;
 
@@ -183,6 +184,10 @@ int sched_create_user_process(const char *name, uint64_t entry, uint64_t user_rs
     t->user = true;
     t->user_entry = entry;
     t->user_stack_top = user_rsp;
+    t->user_stack_low = user_stack_low;
+    t->brk_start = brk_start;
+    t->brk_current = brk_start;
+    t->mmap_next = (user_stack_low - 0x100000ULL) & ~0xFFFULL; /* below stack */
     t->sleep_until_ticks = 0;
     t->cwd_fd = -1;
     (void)task_trampoline_user;

@@ -33,7 +33,13 @@ typedef struct {
     // user-mode info
     bool user;
     uint64_t user_entry;
-    uint64_t user_stack_top;
+    uint64_t user_stack_top;  // initial top (high address)
+    uint64_t user_stack_low;  // currently mapped low bound
+
+    // simple user memory layout
+    uint64_t brk_start;
+    uint64_t brk_current;
+    uint64_t mmap_next;       // grows down from below stack
 
     // scheduling
     uint64_t sleep_until_ticks;
@@ -55,7 +61,8 @@ int sched_create_kernel_task(const char *name, void (*entry)(void));
 
 /* Create a user process from an already-mapped user image.
  * entry/rsp are user virtual addresses; cr3_phys is the PML4 physical address. */
-int sched_create_user_process(const char *name, uint64_t entry, uint64_t user_rsp, uint64_t cr3_phys);
+int sched_create_user_process(const char *name, uint64_t entry, uint64_t user_rsp, uint64_t cr3_phys,
+                              uint64_t brk_start, uint64_t user_stack_low);
 
 void sched_yield(void);
 void sched_exit(uint64_t code);

@@ -3,6 +3,7 @@
 #include <arch/x86_64/gdt/gdt.h>
 #include <sched/sched.h>
 #include <drivers/timer.h>
+#include <mm/mmap.h>
 #include <stdint.h>
 
 #define MSR_EFER  0xC0000080
@@ -63,6 +64,12 @@ uint64_t syscall_dispatch(struct syscall_frame *frame) {
             return sys_read(arg1, (char *)arg2, arg3);
         case SYSCALL_WRITE:
             return sys_write(arg1, (const char *)arg2, arg3);
+        case SYS_MMAP:
+            return sys_mmap(arg1, arg2, arg3, arg4, frame->r8, frame->r9);
+        case SYS_MUNMAP:
+            return (uint64_t)sys_munmap(arg1, arg2);
+        case SYS_BRK:
+            return sys_brk(arg1);
         case SYS_GETPID:
             return sched_getpid();
         case SYS_YIELD:
